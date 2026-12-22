@@ -432,7 +432,9 @@
     return (T, view) => {
       const ink = 1 - io(span(T, .45, .9));
       for (const o of parts) { o.ink = 0; o.show = true; }
-      const aside = 1.9 * io(span(T, .8, 1.08)) * (1 - io(span(T, 1.9, 2.2))), dx = FAR * (1 - io(span(T, 3.05, 3.8))) + aside;
+      // Narrow screens keep the waiting beam closer, so it stays in the picture
+      const room = clamp(((canvas.clientWidth || 2) / (canvas.clientHeight || 1) - 1.7) / .7);
+      const aside = lerp(.6, 1.9, room) * io(span(T, .8, 1.08)) * (1 - io(span(T, 1.9, 2.2))), dx = FAR * (1 - io(span(T, 3.05, 3.8))) + aside;
       body.ink = bar.ink = ink; chips.forEach(c => { c.ink = ink; }); cheeks.forEach(c => { c.ink = ink; });
       pencil.grow = io(span(T, .05, .5)); pencil2.grow = io(span(T, .25, .7));
       pencil.show = T < 1.9; pencil2.show = T < 2.4;
@@ -473,7 +475,7 @@
       });
       pencil2.M = pose([FAR + aside, 0, 0], ID); bar.M = pose([dx, 0, 0], ID);
       const yaw = view.yaw === undefined ? lerp(.74, .52, io(span(T, 2.8, 4.3))) + Math.sin(T * .9) * .05 : view.yaw;
-      const cam = { at: [lerp(lerp(2.1, 1.1, io(span(T, .85, 1.1)) * (1 - io(span(T, 1.9, 2.2)))), .9, io(span(T, 3, 4))), -.1, 0], floor: -2.3, yaw, pitch: view.pitch === undefined ? .26 : view.pitch, dist: .87 * lerp(lerp(11.8, 11.6, io(span(T, .85, 1.1)) * (1 - io(span(T, 1.9, 2.2)))), 9.4, io(span(T, 3, 4))), fit: 1.44 };
+      const cam = { at: [lerp(lerp(2.1, lerp(2.1, 1.1, room), io(span(T, .85, 1.1)) * (1 - io(span(T, 1.9, 2.2)))), .9, io(span(T, 3, 4))), -.1, 0], floor: -2.3, yaw, pitch: view.pitch === undefined ? .26 : view.pitch, dist: .87 * lerp(lerp(11.8, 11.6, io(span(T, .85, 1.1)) * (1 - io(span(T, 1.9, 2.2)))), 9.4, io(span(T, 3, 4))), fit: 1.44 };
       // Hold the top of the post at one height on screen, so the heading beside it can line up with it
       const h = canvas.clientHeight || 1, far = cam.dist * Math.max(1, cam.fit * h / (canvas.clientWidth || 1)), n = 1 - 2 * TOP / h;
       const sy = Math.sin(yaw), cw = Math.cos(yaw), sp = Math.sin(cam.pitch), cp2 = Math.cos(cam.pitch);
