@@ -28,14 +28,24 @@
   const show = $('.show');
   if (show) {
     const items = $$('li', show), pics = $$('.show-pics img', show);
-    let now = 0, timer = 0, busy = false, inView = false;
+    let now = 0, timer = 0, busy = false, inView = false, moved = false;
     const pick = i => {
       if (i === now) return;
+      moved = true;
       pics.forEach((p, j) => { p.classList.toggle('was', j === now); p.classList.remove('on'); });
       pics[i].loading = 'eager'; void pics[i].offsetWidth; pics[i].classList.add('on');
       items.forEach((li, j) => li.classList.toggle('on', j === i)); now = i;
     };
-    const next = () => { clearInterval(timer); if (!calm && !busy && inView) timer = setInterval(() => pick((now + 1) % items.length), 4200); };
+    // The first change comes quickly, so it is clear the pictures move; after that each one holds longer
+    const FIRST = 1300, HOLD = 3600;
+    const next = () => {
+      clearTimeout(timer); if (calm || busy || !inView) return;
+      const mine = timer = setTimeout(async () => {
+        const i = (now + 1) % items.length;
+        await pics[i].decode().catch(() => {});
+        if (mine === timer && !busy && inView) { pick(i); next(); }
+      }, moved ? HOLD : FIRST);
+    };
     items.forEach((li, i) => {
       li.addEventListener('pointerenter', () => pick(i)); li.addEventListener('focusin', () => pick(i));
     });
@@ -43,7 +53,7 @@
     for (const [on, off] of [['pointerenter', 'pointerleave'], ['focusin', 'focusout']]) {
       list.addEventListener(on, () => { busy = true; next(); }); list.addEventListener(off, () => { busy = false; next(); });
     }
-    new IntersectionObserver(es => { inView = es[es.length - 1].isIntersecting; if (inView) pics.forEach(p => { p.loading = 'eager'; }); next(); }, { threshold: .25 }).observe(show);
+    new IntersectionObserver(es => { inView = es[es.length - 1].isIntersecting; if (inView) pics.forEach(p => { p.loading = 'eager'; }); next(); }, { threshold: .4 }).observe(show);
   }
 
   // Swap the fallback photograph for a live scene
