@@ -381,7 +381,7 @@
       });
       slide(skin, 3); slide(finish, 4);
       const drift = view.yaw === undefined ? .62 - T * .02 + Math.sin(T * 1.1) * .13 : view.yaw;
-      E.render(parts, { at: [0, lerp(8.6, 6.4, io(span(T, 1, 1.6)) * (1 - io(span(T, 2.6, 3.1)))), 0], floor: .01, yaw: drift, pitch: view.pitch === undefined ? .27 : view.pitch, dist: view.dist || lerp(68, 80, io(span(T, 1, 1.6)) * (1 - io(span(T, 2.6, 3.1)))), fit: 1.25 }, view.drawing !== undefined ? design : 1 - io(span(T, 1, 1.6)));
+      E.render(parts, { at: [0, view.aim !== undefined ? view.aim : lerp(8.6, 6.4, io(span(T, 1, 1.6)) * (1 - io(span(T, 2.6, 3.1)))), 0], floor: .01, yaw: drift, pitch: view.pitch === undefined ? .27 : view.pitch, dist: view.dist || lerp(68, 80, io(span(T, 1, 1.6)) * (1 - io(span(T, 2.6, 3.1)))), fit: view.fit || 1.25 }, view.drawing !== undefined ? design : 1 - io(span(T, 1, 1.6)));
     };
   });
 

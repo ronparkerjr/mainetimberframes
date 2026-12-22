@@ -99,11 +99,18 @@
     if (!paint) { $('.opts', turn).hidden = true; return; }
     const canvas = $('canvas', stage), v = { yaw: .62, pitch: .27, frame: true, drawing: true, wood: 'pine' };
     let queued = 0, from = null, idle = !calm, last = 0, inView = false;
+    // Keeps the frame filling the box at every tilt: [tilt, distance, height aimed at]
+    const FIT = [[.04, 60, 9.9], [.27, 60, 6.6], [.5, 71, 6.3], [.8, 81, 6.6], [1.2, 83, 7.7]];
+    const settle = () => {
+      const i = Math.max(1, FIT.findIndex(f => f[0] >= v.pitch)), a = FIT[i - 1], b = FIT[i], k = (v.pitch - a[0]) / (b[0] - a[0]);
+      v.dist = a[1] + (b[1] - a[1]) * k; v.aim = a[2] + (b[2] - a[2]) * k; v.fit = 1.34;
+    };
+    settle();
     const draw = () => { queued = 0; paint(2.999, v); };
     const ask = () => { if (!queued) queued = requestAnimationFrame(draw); };
     const drift = now => { if (!idle || !inView) return; v.yaw += Math.min(60, now - last) * .00012; last = now; paint(2.999, v); requestAnimationFrame(drift); };
     new IntersectionObserver(es => { inView = es[es.length - 1].isIntersecting; if (inView && idle) { last = performance.now(); requestAnimationFrame(drift); } }).observe(stage);
-    const move = (dx, dy) => { idle = false; v.yaw -= dx; v.pitch = Math.min(1.2, Math.max(.04, v.pitch + dy)); ask(); };
+    const move = (dx, dy) => { idle = false; v.yaw -= dx; v.pitch = Math.min(1.2, Math.max(.04, v.pitch + dy)); settle(); ask(); };
     canvas.tabIndex = 0;
     canvas.addEventListener('pointerdown', e => { from = [e.clientX, e.clientY]; idle = false; canvas.setPointerCapture(e.pointerId); });
     canvas.addEventListener('pointermove', e => { if (!from) return; move((e.clientX - from[0]) * .008, (e.clientY - from[1]) * .005); from = [e.clientX, e.clientY]; });
