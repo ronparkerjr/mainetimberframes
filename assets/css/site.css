@@ -73,7 +73,17 @@ p{text-wrap:pretty;max-width:64ch}
 .top.stuck{position:fixed;background:rgba(239,243,244,.97);box-shadow:0 1px 0 var(--line);animation:down .4s var(--ease)}
 .top.stuck .wrap{padding-block:10px}.top.stuck .logo img{width:122px}
 @keyframes down{from{transform:translateY(-100%)}}
-.burger{display:none;margin-left:auto}
+.burger{display:none}
+/* Phone number */
+.ring{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;font-weight:700;font-variant-numeric:lining-nums}
+.ring svg{width:1.05em;height:1.05em;fill:var(--bronze);flex:none}
+.top nav .ring{display:inline-flex;font-size:1.3125rem;font-weight:700;padding-block:7px}
+.slim-only{display:none;margin-left:auto;min-height:48px;font-size:1.25rem}
+.dark .ring svg,.sheet .ring svg{fill:var(--bronze-light)}
+.sheet .big{font-size:1.75rem;color:#fff;background:#24252e;width:100%;justify-content:center;min-height:64px;margin-bottom:14px}
+.orcall .large{font:400 clamp(1.7rem,2.6vw,2.2rem)/1.2 var(--display);margin-left:8px;vertical-align:-.12em}
+.orcall .large:hover,.foot-ring:hover{color:var(--bronze-light)}
+.foot-ring{font-size:1.4375rem;margin:8px 0 4px}
 .sheet{border:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;padding:22px var(--pad) 40px;background:var(--ink);color:#fff}
 .sheet[open]{animation:fade .3s}
 @keyframes fade{from{opacity:0}}
@@ -81,7 +91,6 @@ p{text-wrap:pretty;max-width:64ch}
 .sheet img{background:none}
 .sheet button{background:none;border:1.5px solid #8d949a;color:#fff;font:500 1.0625rem var(--body);min-height:48px;padding:0 22px}
 .sheet li a{display:block;font:400 1.75rem/1.2 var(--display);text-decoration:none;padding:11px 0;border-bottom:1px solid #34353e}
-.sheet p{margin-top:26px}
 
 /* Home hero: the frame draws itself in the sky, then turns into the photograph */
 .hero{position:relative;background:linear-gradient(var(--fog),var(--sky) 300px);overflow:hidden}
@@ -296,7 +305,7 @@ blockquote{font:400 clamp(1.45rem,2.2vw,2.05rem)/1.3 var(--display);text-wrap:pr
 .err:empty{display:none}
 .ask [aria-invalid=true]{border-color:#9c2417!important}
 .aside{display:flex;flex-direction:column;gap:20px}
-.reach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;font-size:1.0625rem;line-height:1.45}
+.reach{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:14px 18px;font-size:1.0625rem;line-height:1.45}
 .reach dt{font-weight:700}.reach dd{margin:0;overflow-wrap:anywhere}
 .reach .big{font:400 1.5rem/1.25 var(--display);text-decoration:none;white-space:nowrap}
 .reach .big:hover{color:var(--bronze-deep)}
@@ -308,8 +317,10 @@ blockquote{font:400 clamp(1.45rem,2.2vw,2.05rem)/1.3 var(--display);text-wrap:pr
 }
 @media (max-width:480px){.reach>div:nth-child(n+3){grid-column:1/-1}}
 @media (max-width:380px){.reach .big{font-size:1.25rem}}
-@media (max-width:1110px){
-  .top nav{display:none}.burger{display:inline-flex}.top .logo img{width:142px}
+.top .logo{flex:none}
+@media (max-width:1300px){.top .wrap{gap:20px}.top nav>ul{gap:17px}.top nav .btn{padding-inline:18px}.top nav .ring{font-size:1.25rem}}
+@media (max-width:1210px){
+  .top nav{display:none}.burger,.slim-only{display:inline-flex}.top .wrap{gap:20px}.top .logo img{width:142px}
 }
 @media (max-width:820px){
   .intro,.joints,.people,.praise .wrap,.head:has(+.ask-sec) .wrap,.proj-h,.split,.contact,.turn{grid-template-columns:1fr}
@@ -352,3 +363,16 @@ blockquote{font:400 clamp(1.45rem,2.2vw,2.05rem)/1.3 var(--display);text-wrap:pr
 .top nav .btn::before{bottom:-9px}
 .drop ul a{width:fit-content}
 .sheet li a[aria-current]{border-bottom:3px solid var(--yellow)}
+
+/* Header on phones: logo, number and menu share one row */
+@media (max-width:560px){
+  .top .wrap{gap:10px}.top .logo img{width:112px}.top.stuck .logo img{width:104px}
+  .slim-only{font-size:1.125rem;gap:5px}.top .burger{padding:8px 15px;min-height:48px}
+}
+@media (max-width:389px){.top .logo img,.top.stuck .logo img{width:96px}.top .burger{padding-inline:11px}}
+@media (max-width:349px){
+  .slim-only span{display:none}.slim-only{min-width:48px;justify-content:center;font-size:1.5rem;box-shadow:inset 0 0 0 1.5px var(--ink)}
+}
+@media (min-width:821px) and (max-width:1240px){.reach{grid-template-columns:repeat(2,minmax(0,1fr))}.reach>div:nth-child(n+3){grid-column:1/-1}.reach .big{font-size:clamp(1.0625rem,2vw,1.5rem)}}
+@media (max-width:480px){.reach{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:340px){.reach .big{font-size:1.125rem}}
