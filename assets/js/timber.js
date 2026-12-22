@@ -389,7 +389,7 @@
   const joint = canvas => host(canvas, () => {
     const E = engine(canvas, { reach: 6, depth: 18, size: .42, fall: 11 });
     if (!E) return null;
-    const P = .5, TZ = .15, TY = .46, FAR = 2.7; // half post, half tenon thickness and height, starting gap
+    const P = .5, TZ = .15, TY = .46, FAR = 2.7, TOP = 14; // half post, half tenon thickness and height, starting gap, pixels above the post
     const at = (g, tone, kind, extra) => ({ g: E.upload(g), tone, kind, M: pose([0, 0, 0], ID), show: true, ...extra });
     const tone = WOODS.fir, end = [.86, .66, .44];
     const post = shape();
@@ -473,7 +473,15 @@
       });
       pencil2.M = pose([FAR + aside, 0, 0], ID); bar.M = pose([dx, 0, 0], ID);
       const yaw = view.yaw === undefined ? lerp(.74, .52, io(span(T, 2.8, 4.3))) + Math.sin(T * .9) * .05 : view.yaw;
-      E.render(parts, { at: [lerp(lerp(2.1, 1.1, io(span(T, .85, 1.1)) * (1 - io(span(T, 1.9, 2.2)))), .9, io(span(T, 3, 4))), -.1, 0], floor: -2.3, yaw, pitch: view.pitch === undefined ? .26 : view.pitch, dist: view.dist || lerp(lerp(11.8, 10, io(span(T, .85, 1.1)) * (1 - io(span(T, 1.9, 2.2)))), 9.4, io(span(T, 3, 4))), fit: 1.25 }, ink);
+      const cam = { at: [lerp(lerp(2.1, 1.1, io(span(T, .85, 1.1)) * (1 - io(span(T, 1.9, 2.2)))), .9, io(span(T, 3, 4))), -.1, 0], floor: -2.3, yaw, pitch: view.pitch === undefined ? .26 : view.pitch, dist: .87 * lerp(lerp(11.8, 11.6, io(span(T, .85, 1.1)) * (1 - io(span(T, 1.9, 2.2)))), 9.4, io(span(T, 3, 4))), fit: 1.44 };
+      // Hold the top of the post at one height on screen, so the heading beside it can line up with it
+      const h = canvas.clientHeight || 1, far = cam.dist * Math.max(1, cam.fit * h / (canvas.clientWidth || 1)), n = 1 - 2 * TOP / h;
+      const sy = Math.sin(yaw), cw = Math.cos(yaw), sp = Math.sin(cam.pitch), cp2 = Math.cos(cam.pitch);
+      cam.at[1] = Math.max(...[[-P, -P], [-P, P], [P, -P], [P, P]].map(([x, z]) => {
+        const flat = (x - cam.at[0]) * sy + z * cw;
+        return (3.1 * (2.3 * cp2 - flat * sp) - n * (far - 2.3 * sp - flat * cp2)) / (3.1 * cp2 + n * sp);
+      }));
+      E.render(parts, cam, ink);
     };
   });
 
