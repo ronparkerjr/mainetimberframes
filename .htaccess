@@ -1,0 +1,7 @@
+# Used only on Apache hosting. GitHub Pages handles these addresses by itself.
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteRule ^news/?$ /current-projects [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]

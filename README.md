@@ -11,9 +11,14 @@ Plain HTML, CSS and JavaScript with no build step. Edit a file, push to `main`, 
 - `assets/img`: logo and photographs. Each photograph has a small version ending in `-s`.
 - `assets/fonts`: Marcellus and Alegreya Sans, SIL Open Font License.
 
-## Before launch
+## Search
 
-- Remove the `noindex` line from every page.
-- Change `https://ronparkerjr.github.io/mainetimberframes/` to the final domain, and delete the `<base>` line in `404.html`.
-- The contact form opens the visitor's email app. Connect it to a form service if messages should be sent directly.
-- Redirect the old addresses: `/design-services` to `/design.html`, `/timber-frame-construction` to `/construction.html`, `/about-us` to `/about.html`, `/contact-us` to `/contact.html`, `/commercial-structures` to `/commercial.html`, `/news` to `/current.html`.
+- Addresses match the current website (`/about-us`, `/design-services` and so on), so its search history carries over. `/news` forwards to `/current-projects`.
+- Every page has its own title, description, canonical address and schema.org business data. `sitemap.xml`, `robots.txt` and `llms.txt` cover search engines and AI assistants.
+- The preview is hidden from search engines on purpose, so it does not compete with the live site.
+
+## Launch
+
+1. Run `python launch.py` here once. It opens the site to search engines and switches every address to mainetimberframes.com.
+2. Point the domain at the site, then submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+3. The contact form opens the visitor's email app. Connect it to a form service if messages should be sent directly.
