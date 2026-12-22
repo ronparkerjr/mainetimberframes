@@ -9,6 +9,7 @@
   --bronze:#85703d;    /* logo truss */
   --bronze-deep:#6d5b2e;
   --bronze-light:#c9ae70;
+  --yellow:#f2b51d;    /* menu line */
   --fog:#eff3f4;       /* page */
   --mist:#dfe6e8;
   --sky:#dcebf8;       /* sampled from the hero photograph */
@@ -298,3 +299,10 @@ blockquote{font:400 clamp(1.6rem,3vw,2.7rem)/1.28 var(--display);text-wrap:prett
 @media (max-width:820px){[style*="--c,"]{--c:1fr}}
 /* Scenes run the full width of the window, so timbers leave at the edge of the screen */
 .play .stage canvas{position:absolute;left:calc(50% - 50vw);width:100vw;max-width:none}
+/* Menu line: slides in under the item being pointed at, and stays under the current page */
+.top nav a,.top summary{position:relative}
+.top nav a::before,.top summary::before{content:"";position:absolute;left:0;right:0;bottom:3px;height:3px;background:var(--yellow);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
+.top nav a:hover::before,.top nav a:focus-visible::before,.top nav a[aria-current]::before,.top summary:hover::before,.top summary:focus-visible::before,.drop details[open] summary::before,.drop.here summary::before{transform:none}
+.top nav .btn::before{bottom:-9px}
+.drop ul a{width:fit-content}
+.sheet li a[aria-current]{border-bottom:3px solid var(--yellow)}
