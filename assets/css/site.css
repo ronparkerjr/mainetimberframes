@@ -178,7 +178,7 @@ blockquote{font:400 clamp(1.45rem,2.2vw,2.05rem)/1.3 var(--display);text-wrap:pr
 .story .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .story .stack h2{font-size:clamp(1.5rem,2vw,1.9rem)}
 @media (min-width:821px){
-  .story .wrap{grid-template-columns:minmax(0,.85fr) 1fr;grid-template-rows:auto 1fr;gap:clamp(24px,2.4vw,36px) clamp(32px,5vw,84px)}
+  .head.story .wrap{grid-template-columns:minmax(0,.85fr) 1fr;grid-template-rows:auto 1fr;gap:clamp(24px,2.4vw,36px) clamp(32px,5vw,84px)}
   .story .pic{grid-area:1/1/3/2;align-self:stretch;position:relative;min-height:480px}
   .story .pic img{position:absolute;inset:0}
   .story .say,.story .stack{grid-column:2}
@@ -466,3 +466,16 @@ blockquote{font:400 clamp(1.45rem,2.2vw,2.05rem)/1.3 var(--display);text-wrap:pr
 .foot li a:hover::before,.foot li a:focus-visible::before,.foot li a[aria-current]::before,.foot-ring:hover::before,.foot-ring:focus-visible::before{transform:none}
 .foot li a:hover,.foot-ring:hover{color:#fff}
 @media (max-width:1210px){.foot li a::before{bottom:7px}.foot-ring::before{bottom:1px}}
+
+/* Social links: small and quiet beside the phone number, and beside Close in the phone menu */
+.social{display:flex;align-items:center}
+.social svg{display:block;width:18px;height:18px;fill:currentColor}
+.top nav .social{margin-inline:-9px}
+.top nav .social a{padding:13px 9px;color:#5b626a}
+.top nav .social a::before{left:9px;right:9px}
+.sheet .social{margin-left:auto;margin-right:8px}
+.sheet .social a{display:grid;place-items:center;width:44px;height:48px;color:#c3c8cc}
+.sheet .social a:hover{color:var(--yellow)}
+.sheet .social svg{width:20px;height:20px}
+@media (max-width:389px){.sheet header img{width:112px;height:auto}.sheet .social{margin-right:2px}.sheet .social a{width:40px}}
+@media (min-width:1211px) and (max-width:1270px){.top nav>ul{gap:13px}.top nav .btn{padding-inline:14px}}
